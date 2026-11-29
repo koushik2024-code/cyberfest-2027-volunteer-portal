@@ -253,10 +253,16 @@ export default function ApplicationForm() {
         >
           Mobile Number <span className="text-cyan-400">*</span>
         </label>
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 text-sm font-mono">
+        <div
+          className={`flex items-center rounded-xl bg-white/[0.03] border transition-all ${
+            clientErrors.phoneNumber
+              ? 'border-red-500/50 focus-within:border-red-400'
+              : 'border-white/[0.08] focus-within:border-cyan-400/50 focus-within:bg-white/[0.05]'
+          }`}
+        >
+          <span className="pl-3.5 pr-3 py-3 text-slate-400 text-sm font-mono border-r border-white/[0.08] select-none shrink-0">
             +91
-          </div>
+          </span>
           <input
             id="phoneNumber"
             type="tel"
@@ -266,11 +272,7 @@ export default function ApplicationForm() {
             value={phoneNumber}
             onChange={(e) => handlePhoneChange(e.target.value)}
             placeholder="10-digit mobile number"
-            className={`w-full pl-13 pr-4 py-3 rounded-xl bg-white/[0.03] border text-white placeholder-slate-600 text-sm tracking-wider focus:outline-none transition-all font-mono ${
-              clientErrors.phoneNumber
-                ? 'border-red-500/50 focus:border-red-400'
-                : 'border-white/[0.08] focus:border-cyan-400/50 focus:bg-white/[0.05]'
-            }`}
+            className="w-full bg-transparent px-3.5 py-3 text-white placeholder-slate-600 text-sm tracking-wider focus:outline-none font-mono"
           />
         </div>
         {clientErrors.phoneNumber && (
