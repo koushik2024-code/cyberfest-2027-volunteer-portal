@@ -9,11 +9,13 @@ import {
   Check,
   ArrowLeft,
   Loader2,
+  ExternalLink,
 } from 'lucide-react';
 import Image from 'next/image';
 import confetti from 'canvas-confetti';
 import { Application } from '@/types';
 import { formatToIST } from '@/lib/dateUtils';
+import { EVENT_DETAILS } from '@/lib/constants';
 
 function SuccessContent() {
   const searchParams = useSearchParams();
@@ -61,7 +63,7 @@ function SuccessContent() {
 
   return (
     <div className="py-16 px-4 sm:px-6">
-      <div className="max-w-lg mx-auto space-y-8">
+      <div className="max-w-lg mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-4">
           <div className="flex items-center justify-center gap-3">
@@ -88,14 +90,43 @@ function SuccessContent() {
           </div>
 
           <div>
-            <h1 className="text-2xl font-bold text-white">Application Submitted</h1>
+            <h1 className="text-2xl font-bold text-white">Application Submitted!</h1>
             <p className="mt-1.5 text-sm text-slate-400">
               Your volunteer application has been recorded successfully.
             </p>
           </div>
         </div>
 
-        {/* Reference ID */}
+        {/* WhatsApp Group Callout Banner */}
+        <div className="p-5 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 shadow-[0_0_30px_rgba(16,185,129,0.15)] space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+              <span className="text-xl">💬</span>
+            </div>
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 block">
+                Action Required
+              </span>
+              <h3 className="text-base font-bold text-white">Join the Volunteers WhatsApp Group</h3>
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-300 leading-relaxed">
+            All official announcements, task assignments, meeting links, and orientation schedules will be communicated through the WhatsApp group. Please join immediately.
+          </p>
+
+          <a
+            href={EVENT_DETAILS.whatsappGroupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(16,185,129,0.45)]"
+          >
+            <span>JOIN WHATSAPP GROUP</span>
+            <ExternalLink className="w-4 h-4 stroke-[2.5]" />
+          </a>
+        </div>
+
+        {/* Reference ID Card */}
         <div className="p-5 rounded-2xl bg-slate-900/60 border border-white/[0.06]">
           <div className="flex items-center justify-between pb-4 border-b border-white/[0.06]">
             <div>
@@ -135,8 +166,14 @@ function SuccessContent() {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Roll Number</span>
-                <span className="text-slate-300">{application.roll_number}</span>
+                <span className="text-slate-300 font-mono">{application.roll_number}</span>
               </div>
+              {application.phone_number && (
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Mobile</span>
+                  <span className="text-slate-300 font-mono">+91 {application.phone_number}</span>
+                </div>
+              )}
               <div className="flex flex-col gap-1.5">
                 <span className="text-slate-500">Areas of Interest</span>
                 <div className="flex flex-wrap gap-1.5">
@@ -166,16 +203,6 @@ function SuccessContent() {
               Save your Reference ID for future correspondence.
             </p>
           )}
-        </div>
-
-        {/* What&apos;s Next */}
-        <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] text-sm text-slate-500 space-y-2">
-          <span className="text-xs font-medium text-slate-400 block">What happens next?</span>
-          <ul className="space-y-1.5 text-xs text-slate-500">
-            <li>• The DDC team will review all applications</li>
-            <li>• Shortlisted candidates will be contacted via official channels</li>
-            <li>• Selected volunteers will receive orientation details</li>
-          </ul>
         </div>
 
         {/* Back */}

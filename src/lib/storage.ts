@@ -199,6 +199,7 @@ export async function getApplicationByRefId(refId: string): Promise<Application 
 export async function createApplication(data: {
   fullName: string;
   rollNumber: string;
+  phoneNumber?: string;
   areasOfInterest: DepartmentName[];
 }): Promise<{ success: boolean; application?: Application; error?: string }> {
   // Check recruitment is open
@@ -227,6 +228,7 @@ export async function createApplication(data: {
     application_id: applicationId,
     full_name: data.fullName.trim(),
     roll_number: normalizedRoll,
+    phone_number: data.phoneNumber ? data.phoneNumber.trim() : undefined,
     areas_of_interest: data.areasOfInterest,
     application_status: 'Pending',
     created_at: new Date().toISOString(),
@@ -242,6 +244,7 @@ export async function createApplication(data: {
           application_id: newApp.application_id,
           full_name: newApp.full_name,
           roll_number: newApp.roll_number,
+          phone_number: newApp.phone_number,
           areas_of_interest: newApp.areas_of_interest,
           application_status: newApp.application_status,
           created_at: newApp.created_at,

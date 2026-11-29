@@ -15,6 +15,7 @@ export interface Application {
   application_id: string;
   full_name: string;
   roll_number: string;
+  phone_number?: string;
   areas_of_interest: DepartmentName[];
   application_status: ApplicationStatus;
   created_at: string;
@@ -23,6 +24,7 @@ export interface Application {
 export interface ApplicationFormData {
   fullName: string;
   rollNumber: string;
+  phoneNumber: string;
   areasOfInterest: DepartmentName[];
 }
 

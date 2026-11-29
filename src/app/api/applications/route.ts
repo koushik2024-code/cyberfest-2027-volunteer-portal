@@ -10,6 +10,7 @@ import {
 import {
   validateFullName,
   validateRollNumber,
+  validatePhoneNumber,
   validateAreasOfInterest,
 } from '@/lib/validation';
 import { checkRateLimit } from '@/lib/rateLimit';
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { fullName, rollNumber, areasOfInterest } = body;
+    const { fullName, rollNumber, phoneNumber, areasOfInterest } = body;
 
     // 4. Strict Server-Side Validation
     const nameCheck = validateFullName(fullName);
@@ -77,6 +78,11 @@ export async function POST(req: NextRequest) {
     const rollCheck = validateRollNumber(rollNumber);
     if (!rollCheck.isValid) {
       return NextResponse.json({ success: false, error: rollCheck.error }, { status: 400 });
+    }
+
+    const phoneCheck = validatePhoneNumber(phoneNumber);
+    if (!phoneCheck.isValid || !phoneCheck.cleanPhone) {
+      return NextResponse.json({ success: false, error: phoneCheck.error }, { status: 400 });
     }
 
     const areasCheck = validateAreasOfInterest(areasOfInterest);
@@ -100,6 +106,7 @@ export async function POST(req: NextRequest) {
     const result = await createApplication({
       fullName: fullName.trim(),
       rollNumber: rollNumber.trim().toUpperCase(),
+      phoneNumber: phoneCheck.cleanPhone,
       areasOfInterest: areasCheck.cleanAreas,
     });
 
@@ -119,6 +126,7 @@ export async function POST(req: NextRequest) {
           application_id: result.application.application_id,
           full_name: result.application.full_name,
           roll_number: result.application.roll_number,
+          phone_number: result.application.phone_number,
           areas_of_interest: result.application.areas_of_interest,
           application_status: result.application.application_status,
           created_at: result.application.created_at,

@@ -278,6 +278,7 @@ export default function ApplicationsManagementPage() {
                   <th className="py-3 px-3">Application ID</th>
                   <th className="py-3 px-3">Name</th>
                   <th className="py-3 px-3">Roll No</th>
+                  <th className="py-3 px-3">Mobile</th>
                   <th className="py-3 px-3">Areas of Interest</th>
                   <th className="py-3 px-3">Date (IST)</th>
                   <th className="py-3 px-3">Status</th>
@@ -287,7 +288,7 @@ export default function ApplicationsManagementPage() {
               <tbody className="divide-y divide-slate-800/60">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-cyan-400">
+                    <td colSpan={8} className="py-12 text-center text-cyan-400">
                       <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2" />
                       <span>Querying persistent database...</span>
                     </td>
@@ -298,6 +299,7 @@ export default function ApplicationsManagementPage() {
                       <td className="py-3.5 px-3 font-bold text-cyan-400">{app.application_id}</td>
                       <td className="py-3.5 px-3 text-white font-medium">{app.full_name}</td>
                       <td className="py-3.5 px-3 text-slate-300 font-bold">{app.roll_number}</td>
+                      <td className="py-3.5 px-3 text-cyan-300 font-mono">{app.phone_number ? `+91 ${app.phone_number}` : '-'}</td>
                       <td className="py-3.5 px-3">
                         <div className="flex flex-wrap gap-1 max-w-xs">
                           {app.areas_of_interest.map((dept, i) => (
@@ -397,6 +399,13 @@ export default function ApplicationsManagementPage() {
               <div className="flex justify-between py-1 border-b border-slate-800">
                 <span className="text-slate-400">Roll Number:</span>
                 <span className="text-cyan-300 font-bold">{activeModalApp.roll_number}</span>
+              </div>
+
+              <div className="flex justify-between py-1 border-b border-slate-800">
+                <span className="text-slate-400">Mobile Number:</span>
+                <span className="text-emerald-400 font-mono font-bold">
+                  {activeModalApp.phone_number ? `+91 ${activeModalApp.phone_number}` : 'N/A'}
+                </span>
               </div>
 
               <div className="flex justify-between py-1 border-b border-slate-800">

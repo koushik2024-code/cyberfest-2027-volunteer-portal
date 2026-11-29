@@ -66,6 +66,7 @@ async function runLiveTests() {
     body: {
       fullName: 'Koushik Live Test',
       rollNumber: testRoll,
+      phoneNumber: '9876543210',
       areasOfInterest: ['Technical', 'Events'],
     },
   });
@@ -82,6 +83,7 @@ async function runLiveTests() {
     body: {
       fullName: 'Koushik Live Test Duplicate',
       rollNumber: testRoll,
+      phoneNumber: '9876543211',
       areasOfInterest: ['Design'],
     },
   });

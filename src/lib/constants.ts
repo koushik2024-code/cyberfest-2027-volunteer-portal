@@ -8,6 +8,7 @@ export const EVENT_DETAILS = {
   institution: 'Chaitanya Bharathi Institute of Technology (CBIT), Hyderabad',
   venue: 'CBIT Campus, Gandipet, Hyderabad - 500075',
   academicGuidance: '',
+  whatsappGroupUrl: 'https://chat.whatsapp.com/FQkJDhYI1Y08MpT1Cl9I3X?s=cl&p=a&iam=2',
 };
 
 export interface DepartmentInfo {

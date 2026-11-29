@@ -9,10 +9,11 @@ import {
   Lock,
   CalendarX,
   Send,
+  Phone,
 } from 'lucide-react';
 import { DEPARTMENTS } from '@/lib/constants';
 import { DepartmentName, SystemSettings } from '@/types';
-import { validateFullName, validateRollNumber } from '@/lib/validation';
+import { validateFullName, validateRollNumber, validatePhoneNumber } from '@/lib/validation';
 
 export default function ApplicationForm() {
   const router = useRouter();
@@ -20,11 +21,13 @@ export default function ApplicationForm() {
 
   const [fullName, setFullName] = useState('');
   const [rollNumber, setRollNumber] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [selectedAreas, setSelectedAreas] = useState<DepartmentName[]>([]);
 
   const [clientErrors, setClientErrors] = useState<{
     fullName?: string;
     rollNumber?: string;
+    phoneNumber?: string;
     areasOfInterest?: string;
   }>({});
   const [serverError, setServerError] = useState<string | null>(null);
@@ -67,18 +70,29 @@ export default function ApplicationForm() {
     }
   };
 
+  const handlePhoneChange = (val: string) => {
+    // Only allow numbers and limit to 10 digits
+    const cleaned = val.replace(/\D/g, '').slice(0, 10);
+    setPhoneNumber(cleaned);
+    if (clientErrors.phoneNumber) {
+      setClientErrors((prev) => ({ ...prev, phoneNumber: undefined }));
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setServerError(null);
 
     const nameValidation = validateFullName(fullName);
     const rollValidation = validateRollNumber(rollNumber);
+    const phoneValidation = validatePhoneNumber(phoneNumber);
     const hasAreas = selectedAreas.length > 0;
 
-    const errors: { fullName?: string; rollNumber?: string; areasOfInterest?: string } = {};
+    const errors: { fullName?: string; rollNumber?: string; phoneNumber?: string; areasOfInterest?: string } = {};
 
     if (!nameValidation.isValid) errors.fullName = nameValidation.error;
     if (!rollValidation.isValid) errors.rollNumber = rollValidation.error;
+    if (!phoneValidation.isValid) errors.phoneNumber = phoneValidation.error;
     if (!hasAreas) errors.areasOfInterest = 'Select at least one area of interest.';
 
     if (Object.keys(errors).length > 0) {
@@ -96,6 +110,7 @@ export default function ApplicationForm() {
         body: JSON.stringify({
           fullName: fullName.trim(),
           rollNumber: rollNumber.trim().toUpperCase(),
+          phoneNumber: phoneValidation.cleanPhone,
           areasOfInterest: selectedAreas,
         }),
       });
@@ -230,6 +245,45 @@ export default function ApplicationForm() {
         </p>
       </div>
 
+      {/* Mobile Number (strictly 10 digits) */}
+      <div>
+        <label
+          htmlFor="phoneNumber"
+          className="block text-sm font-medium text-slate-300 mb-2"
+        >
+          Mobile Number <span className="text-cyan-400">*</span>
+        </label>
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 text-sm font-mono">
+            +91
+          </div>
+          <input
+            id="phoneNumber"
+            type="tel"
+            inputMode="numeric"
+            maxLength={10}
+            autoComplete="tel"
+            value={phoneNumber}
+            onChange={(e) => handlePhoneChange(e.target.value)}
+            placeholder="10-digit mobile number"
+            className={`w-full pl-13 pr-4 py-3 rounded-xl bg-white/[0.03] border text-white placeholder-slate-600 text-sm tracking-wider focus:outline-none transition-all font-mono ${
+              clientErrors.phoneNumber
+                ? 'border-red-500/50 focus:border-red-400'
+                : 'border-white/[0.08] focus:border-cyan-400/50 focus:bg-white/[0.05]'
+            }`}
+          />
+        </div>
+        {clientErrors.phoneNumber && (
+          <p className="mt-1.5 text-xs text-red-400 flex items-center gap-1">
+            <AlertCircle className="w-3 h-3" />
+            {clientErrors.phoneNumber}
+          </p>
+        )}
+        <p className="mt-1 text-[11px] text-slate-600">
+          Must be strictly 10 digits for volunteer WhatsApp updates.
+        </p>
+      </div>
+
       {/* Areas of Interest */}
       <div>
         <label className="block text-sm font-medium text-slate-300 mb-3">
@@ -283,7 +337,7 @@ export default function ApplicationForm() {
       {/* Privacy */}
       <div className="flex items-center gap-2.5 py-3 px-4 rounded-xl bg-white/[0.02] border border-white/[0.04] text-xs text-slate-500">
         <Lock className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-        <span>Only your name, roll number, and department preferences are collected.</span>
+        <span>Mandatory details (Name, Roll No, Phone, Department) are securely stored.</span>
       </div>
 
       {/* Submit */}

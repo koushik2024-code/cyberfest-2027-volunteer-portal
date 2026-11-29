@@ -49,6 +49,21 @@ export function validateRollNumber(rollNumber: string): { isValid: boolean; erro
   return { isValid: true };
 }
 
+// Validate Mobile Number (strictly 10 digits)
+export function validatePhoneNumber(phone: string): { isValid: boolean; error?: string; cleanPhone?: string } {
+  const sanitized = sanitizeInput(phone).replace(/\D/g, ''); // strip any non-digit
+  if (!sanitized) {
+    return { isValid: false, error: 'Mobile number is required.' };
+  }
+  if (sanitized.length !== 10) {
+    return { isValid: false, error: 'Mobile number must be strictly 10 digits.' };
+  }
+  if (!/^[6-9]\d{9}$/.test(sanitized)) {
+    return { isValid: false, error: 'Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.' };
+  }
+  return { isValid: true, cleanPhone: sanitized };
+}
+
 // Validate Areas of Interest
 export function validateAreasOfInterest(areas: any[]): { isValid: boolean; error?: string; cleanAreas?: DepartmentName[] } {
   if (!Array.isArray(areas) || areas.length === 0) {
